@@ -157,10 +157,21 @@ app.MapGet("/envs", () =>
 ```
 
 **Best Practices Demonstrated:**
-- Useful for debugging environment configuration
+- Useful for debugging environment configuration in development
 - LINQ for data transformation
 - String interpolation and formatting
-- **Note**: Should be secured/removed in production
+
+**⚠️ Security Warning:**
+- This endpoint exposes potentially sensitive information
+- **Must be removed or secured in production environments**
+- Consider protecting with authentication or disabling based on environment
+- Alternative: Use conditional compilation or environment-based endpoint registration:
+  ```csharp
+  if (app.Environment.IsDevelopment())
+  {
+      app.MapGet("/envs", () => /* ... */);
+  }
+  ```
 
 ## Bicep Infrastructure Templates
 
